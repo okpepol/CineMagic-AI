@@ -22,3 +22,10 @@ The recommended path is the Google Colab notebook. It attempts to use a Colab GP
 - This model is computationally demanding. A free GPU may be unavailable or may run out of memory.
 - This project does not promise unlimited free generation or guaranteed GPU access.
 - Do not add private API keys or passwords to this repository.
+
+
+## Website interface
+The repository now includes a lightweight Arabic RTL website (`index.html`, `style.css`, `script.js`). It provides a prompt composer and links to the Colab notebook for GPU video generation. The website itself is static and does not host the model or promise free GPU access.
+
+## Deploy static website for free
+Use GitHub Pages: repository Settings → Pages → Deploy from a branch → main → root. Save, then wait for the Pages URL to appear. Alternatively connect this repository to a static hosting provider.
