@@ -1,31 +1,15 @@
-# CineMagic AI 🎬
-**Turn Your Imagination Into Movies**
+# CineMagic AI Kids 🎬🧸
 
-CineMagic AI is a free-first text-to-video starter built around the public `THUDM/CogVideoX-2b` model.
+Private experimental studio focused exclusively on children's video concepts: cartoons, learning clips, animal adventures, bedtime stories, funny scenes and songs.
 
-## Recommended free-first setup
-The recommended path is the Google Colab notebook. It attempts to use a Colab GPU when one is available. Free GPU access, quotas, memory limits, and session duration are controlled by Google and are not guaranteed.
+## Website
+The repository includes a simple Arabic RTL interface (`index.html`, `style.css`, `script.js`) for prompt drafting and prompt examples. This interface is for private testing and currently has no authentication system. GitHub Pages, if enabled, makes the site publicly accessible; it is not private hosting.
 
-## Run in Google Colab
-1. Upload the files in this repository to a GitHub repository named `CineMagic-AI`.
-2. Open `CineMagic_AI_Colab.ipynb` in Google Colab.
-3. Select **Runtime → Change runtime type → GPU**, if a free GPU is offered.
-4. Run the notebook cells from top to bottom.
-5. Edit the prompt cell, generate a short clip, and download the MP4.
+## Video generation
+The existing Google Colab notebook uses CogVideoX-2B. Free GPU access, quotas, and runtime availability are not guaranteed. The website interface currently opens the notebook; it does not generate videos directly on the website server.
 
 ## Files
-- `CineMagic_AI_Colab.ipynb` — recommended Colab workflow.
-- `app.py` — optional Gradio interface for an environment with a compatible GPU.
-- `requirements.txt` — Python dependencies.
-
-## Important
-- This model is computationally demanding. A free GPU may be unavailable or may run out of memory.
-- This project does not promise unlimited free generation or guaranteed GPU access.
-- Do not add private API keys or passwords to this repository.
-
-
-## Website interface
-The repository now includes a lightweight Arabic RTL website (`index.html`, `style.css`, `script.js`). It provides a prompt composer and links to the Colab notebook for GPU video generation. The website itself is static and does not host the model or promise free GPU access.
-
-## Deploy static website for free
-Use GitHub Pages: repository Settings → Pages → Deploy from a branch → main → root. Save, then wait for the Pages URL to appear. Alternatively connect this repository to a static hosting provider.
+- `CineMagic_AI_Colab.ipynb` — video generation notebook
+- `app.py` — optional GPU Gradio app
+- `index.html`, `style.css`, `script.js` — kids-focused experimental interface
+- `requirements.txt` — dependencies
