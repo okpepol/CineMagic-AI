@@ -1,0 +1,60 @@
+import tempfile
+
+import gradio as gr
+import spaces
+import torch
+from diffusers import CogVideoXPipeline
+from diffusers.utils import export_to_video
+
+MODEL_ID = "THUDM/CogVideoX-2b"
+NEGATIVE_PROMPT = (
+    "violence, horror, scary, blood, weapons, adult themes, text, watermark, "
+    "distorted faces, extra limbs"
+)
+
+# ZeroGPU supports module-scope CUDA placement via its CUDA-emulation/packing setup.
+pipe = CogVideoXPipeline.from_pretrained(
+    MODEL_ID, torch_dtype=torch.float16
+).to("cuda")
+pipe.vae.enable_slicing()
+pipe.vae.enable_tiling()
+
+
+@spaces.GPU(duration=180)
+def generate_video(prompt: str, steps: int):
+    if not prompt or not prompt.strip():
+        raise gr.Error("اكتب وصف الفيديو أولاً.")
+
+    result = pipe(
+        prompt=prompt.strip(),
+        negative_prompt=NEGATIVE_PROMPT,
+        num_frames=49,
+        height=480,
+        width=720,
+        guidance_scale=6,
+        num_inference_steps=int(steps),
+    )
+
+    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as f:
+        output_path = f.name
+    export_to_video(result.frames[0], output_path, fps=8)
+    return output_path
+
+
+with gr.Blocks(title="CineMagic AI Kids — ZeroGPU") as demo:
+    gr.Markdown(
+        "# 🎬 CineMagic AI Kids\n"
+        "اختبر توليد فيديو قصير من قصة أطفال باستخدام CogVideoX-2B. "
+        "التشغيل يعتمد على توافر ZeroGPU والحصة المجانية."
+    )
+    prompt = gr.Textbox(
+        label="وصف المشهد",
+        lines=4,
+        placeholder="A friendly rabbit and a lion cub explore a sunny forest...",
+    )
+    steps = gr.Slider(10, 20, value=12, step=1, label="خطوات التوليد")
+    btn = gr.Button("إنشاء فيديو", variant="primary")
+    video = gr.Video(label="الفيديو الناتج")
+    btn.click(generate_video, inputs=[prompt, steps], outputs=video)
+
+demo.queue(default_concurrency_limit=1).launch()
