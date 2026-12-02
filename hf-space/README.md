@@ -24,6 +24,7 @@ This experimental Space uses CogVideoX-2B for short, child-friendly video clips.
 
 - Uses the original `THUDM/CogVideoX-2b` model ID (which currently redirects to the maintained `zai-org/CogVideoX-2b` repository).
 - Default generation is deliberately small: 49 frames, 480×720, 12 steps.
+- The initial public API request cap is 90 seconds to fit below the documented 2-minute unauthenticated daily ZeroGPU quota. The first live test must confirm that generation finishes within this cap.
 - `generate_video` is exposed as a stable Gradio API endpoint for the website adapter.
 - Free ZeroGPU eligibility, queue time, and daily quota are limited and not guaranteed.
 
