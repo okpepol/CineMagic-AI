@@ -7,7 +7,6 @@ sdk: gradio
 sdk_version: 5.50.0
 python_version: 3.10.13
 app_file: app.py
-suggested_hardware: zerogpu
 pinned: false
 ---
 
@@ -15,9 +14,17 @@ pinned: false
 
 This experimental Space uses CogVideoX-2B for short, child-friendly video clips.
 
-- Requires a Hugging Face Space configured with ZeroGPU.
-- Free ZeroGPU eligibility and quota are limited and not guaranteed.
-- Default generation is deliberately small: 49 frames, 480×720, 12 steps.
-- Do not add paid hardware or billing for this test.
+## Setup
 
-app.py and requirements.txt are the Space files. Copy this folder's contents to the root of your Hugging Face Space repository.
+1. Create a Gradio Space.
+2. In the Space hardware settings, explicitly select **ZeroGPU**. The README metadata does not assign hardware automatically.
+3. Keep the Space public for the initial website integration test. Do not add paid hardware or billing.
+
+## Generation
+
+- Uses the original `THUDM/CogVideoX-2b` model ID (which currently redirects to the maintained `zai-org/CogVideoX-2b` repository).
+- Default generation is deliberately small: 49 frames, 480×720, 12 steps.
+- `generate_video` is exposed as a stable Gradio API endpoint for the website adapter.
+- Free ZeroGPU eligibility, queue time, and daily quota are limited and not guaranteed.
+
+The files `app.py` and `requirements.txt` must be at the root of the Hugging Face Space repository.
