@@ -1,7 +1,8 @@
 import tempfile
 
-import gradio as gr
+# Import spaces before libraries that may touch CUDA.
 import spaces
+import gradio as gr
 import torch
 from diffusers import CogVideoXPipeline
 from diffusers.utils import export_to_video
@@ -12,7 +13,7 @@ NEGATIVE_PROMPT = (
     "distorted faces, extra limbs"
 )
 
-# ZeroGPU supports module-scope CUDA placement via its CUDA-emulation/packing setup.
+# ZeroGPU captures this module-scope CUDA placement and loads weights on demand.
 pipe = CogVideoXPipeline.from_pretrained(
     MODEL_ID, torch_dtype=torch.float16
 ).to("cuda")
@@ -55,6 +56,11 @@ with gr.Blocks(title="CineMagic AI Kids — ZeroGPU") as demo:
     steps = gr.Slider(10, 20, value=12, step=1, label="خطوات التوليد")
     btn = gr.Button("إنشاء فيديو", variant="primary")
     video = gr.Video(label="الفيديو الناتج")
-    btn.click(generate_video, inputs=[prompt, steps], outputs=video)
+    btn.click(
+        generate_video,
+        inputs=[prompt, steps],
+        outputs=video,
+        api_name="generate_video",
+    )
 
 demo.queue(default_concurrency_limit=1).launch()
