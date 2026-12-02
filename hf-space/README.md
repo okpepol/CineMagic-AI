@@ -20,6 +20,8 @@ This experimental Space uses CogVideoX-2B for short, child-friendly video clips.
 2. In the Space hardware settings, explicitly select **ZeroGPU**. The README metadata does not assign hardware automatically.
 3. Keep the Space public for the initial website integration test. Do not add paid hardware or billing.
 
+Free personal accounts can host up to two ZeroGPU Spaces only when the account is in good standing, its email is verified, and the account is older than 30 days. If this account is newer, wait for eligibility rather than upgrading or adding a payment method.
+
 ## Generation
 
 - Uses the original `THUDM/CogVideoX-2b` model ID (which currently redirects to the maintained `zai-org/CogVideoX-2b` repository).
