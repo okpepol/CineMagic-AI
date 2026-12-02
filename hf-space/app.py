@@ -1,4 +1,5 @@
 import tempfile
+import time
 
 # Import spaces before libraries that may touch CUDA.
 import spaces
@@ -21,11 +22,12 @@ pipe.vae.enable_slicing()
 pipe.vae.enable_tiling()
 
 
-@spaces.GPU(duration=180)
+@spaces.GPU(duration=90)
 def generate_video(prompt: str, steps: int):
     if not prompt or not prompt.strip():
         raise gr.Error("اكتب وصف الفيديو أولاً.")
 
+    started = time.perf_counter()
     result = pipe(
         prompt=prompt.strip(),
         negative_prompt=NEGATIVE_PROMPT,
@@ -39,6 +41,7 @@ def generate_video(prompt: str, steps: int):
     with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as f:
         output_path = f.name
     export_to_video(result.frames[0], output_path, fps=8)
+    print(f"generation_seconds={time.perf_counter() - started:.1f}")
     return output_path
 
 
@@ -53,7 +56,7 @@ with gr.Blocks(title="CineMagic AI Kids — ZeroGPU") as demo:
         lines=4,
         placeholder="A friendly rabbit and a lion cub explore a sunny forest...",
     )
-    steps = gr.Slider(10, 20, value=12, step=1, label="خطوات التوليد")
+    steps = gr.Slider(10, 12, value=12, step=1, label="خطوات التوليد")
     btn = gr.Button("إنشاء فيديو", variant="primary")
     video = gr.Video(label="الفيديو الناتج")
     btn.click(
