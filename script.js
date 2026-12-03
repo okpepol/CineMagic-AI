@@ -7,6 +7,7 @@ const prompt = document.getElementById("prompt");
 const launch = document.getElementById("launch");
 const status = document.getElementById("engine-status");
 const outputVideo = document.getElementById("output-video");
+const resultPanel = document.getElementById("result-panel");
 const downloadVideo = document.getElementById("download-video");
 let clientPromise = null;
 
@@ -38,6 +39,7 @@ document.getElementById("clear").addEventListener("click", () => {
   outputVideo.removeAttribute("src");
   outputVideo.hidden = true;
   downloadVideo.hidden = true;
+  resultPanel.hidden = true;
 });
 
 async function connectToSpace() {
@@ -72,6 +74,7 @@ launch.addEventListener("click", async () => {
   status.textContent = "جارٍ الاتصال بمحرك الفيديو...";
   outputVideo.hidden = true;
   downloadVideo.hidden = true;
+  resultPanel.hidden = true;
 
   try {
     const client = await connectToSpace();
@@ -87,6 +90,7 @@ launch.addEventListener("click", async () => {
     }
 
     outputVideo.src = videoUrl;
+    resultPanel.hidden = false;
     outputVideo.hidden = false;
     outputVideo.load();
     downloadVideo.href = videoUrl;
